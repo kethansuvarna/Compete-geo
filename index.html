@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last One Standing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Last One Standing</h1>
+  <div id="players"></div>
+</header>
+<p id="status" aria-live="polite">Loading map…</p>
+<svg id="map" viewBox="0 0 960 500" aria-label="World map"></svg>
+<form id="form" autocomplete="off">
+  <input id="guess" placeholder="Name a country" autocapitalize="words" disabled>
+  <button id="go">Guess</button>
+</form>
+<div class="row">
+  <button id="start" type="button" disabled>Start round</button>
+  <button id="pass" type="button" disabled>Pass</button>
+</div>
+<div id="continents"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="countries.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
