@@ -123,12 +123,11 @@ function handover(news) {
   $("who").textContent = "Pass to " + p.name;
   $("limit").textContent = "You’ll have " + seconds + " seconds";
   show("handover");
-  // 5 second gap: Continue unlocks when the countdown ends
+  // 5 second countdown; Continue can be tapped at any time
   const end = Date.now() + 5000;
   const tick = () => {
     const s = Math.max(Math.ceil((end - Date.now()) / 1000), 0);
     $("countdown").textContent = s || "Go!";
-    $("ready").disabled = s > 0;
     if (!s) clearInterval(gap);
   };
   clearInterval(gap);
@@ -204,7 +203,7 @@ $("form").onsubmit = e => {
   setTimeout(() => {
     if (used.size < total()) return next("");
     finish("Survivors win!", "Every country was named.");
-  }, 1500);
+  }, 1000);
 };
 $("pass").onclick = () => {
   clearInterval(clock);
