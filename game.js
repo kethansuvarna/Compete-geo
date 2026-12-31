@@ -1,4 +1,4 @@
-const COLOURS = ["#c2410c", "#6d28d9", "#047857"];
+const COLOURS = ["#d9480f", "#7c3aed", "#0b8a63"];
 const TURN = 15, TARGET = 7;
 const $ = id => document.getElementById(id);
 const norm = s => s.normalize("NFD").toLowerCase().replace(/&/g, "and").replace(/\bst\b\.?/g, "saint").replace(/[^a-z]/g, "").replace(/^the/, "");
@@ -39,7 +39,7 @@ function match(text) {
 
 const players = COLOURS.map((colour, i) => ({name: "Player " + (i + 1), colour, score: 0, passed: false, alive: true}));
 let turn = 0, starter = 0, continent, bag = [], used = new Set(), playing = false, clock, left, over = false;
-const ever = new Set(), shapes = new Map();
+const chosen = new Set(), ever = new Set(), shapes = new Map();
 
 const projection = d3.geoNaturalEarth1().fitSize([960, 500], {type: "Sphere"});
 const path = d3.geoPath(projection);
@@ -66,10 +66,9 @@ fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
       const el = layer.append("circle").attr("cx", x).attr("cy", y).attr("r", 3);
       shapes.set(id, [...(shapes.get(id) || []), el]);
     }
-    $("start").disabled = false;
-    say("Name your players, then start the round.");
+    loaded = true; checkSetup();
   })
-  .catch(() => say("The map didn’t load. Check your connection and refresh."));
+  .catch(() => $("begin").textContent = "Map didn’t load. Refresh to retry");
 
 const say = t => $("status").textContent = t;
 const paint = (c, colour) => (shapes.get(c.id) || []).forEach(el => el.style("fill", colour));
@@ -78,19 +77,54 @@ function drawPlayers() {
   players.forEach((p, i) => {
     const box = $("players").children[i];
     box.className = "player" + (playing && i === turn ? " turn" : "") + (playing && !p.alive ? " out" : "");
+    box.querySelector("b").textContent = p.name;
     box.querySelector("span").textContent = p.score + " pts" + (p.passed ? "" : ", 1 pass");
   });
   $("pass").disabled = !playing || players[turn].passed;
 }
 
+let loaded = false, pending;
+const checkSetup = () => $("begin").disabled = !(loaded && chosen.size);
+const show = id => ["setup", "handover", "play"].forEach(x => $(x).hidden = x !== id);
+
 players.forEach(p => {
   const box = document.createElement("div");
   box.style.setProperty("--c", p.colour);
-  box.innerHTML = '<input maxlength="12" aria-label="Player name"><span></span>';
-  box.firstChild.value = p.name;
-  box.firstChild.oninput = e => p.name = e.target.value;
+  box.innerHTML = "<b></b><br><span></span>";
   $("players").append(box);
+  const input = document.createElement("input");
+  input.maxLength = 12;
+  input.placeholder = p.name;
+  input.setAttribute("aria-label", p.name + " name");
+  input.style.borderColor = p.colour;
+  const fallback = p.name;
+  input.oninput = () => p.name = input.value.trim() || fallback;
+  $("names").append(input);
 });
+
+for (const name of Object.keys(DATA)) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = name;
+  b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    chosen.has(name) ? chosen.delete(name) : chosen.add(name);
+    b.setAttribute("aria-pressed", chosen.has(name));
+    checkSetup();
+  };
+  $("picks").append(b);
+}
+
+// Cover screen: the timer only starts when the next player taps
+function handover(news, who, label, action) {
+  clearInterval(clock);
+  playing = false;
+  $("news").textContent = news;
+  $("who").textContent = who;
+  $("ready").textContent = label;
+  pending = action;
+  show("handover");
+}
 
 function drawContinents() {
   for (const name of Object.keys(DATA)) {
@@ -109,18 +143,22 @@ function drawContinents() {
 }
 
 function startRound() {
-  if (over) { players.forEach(p => { p.score = 0; p.passed = false; }); ever.clear(); bag = []; starter = 0; over = false; drawContinents(); }
-  if (!bag.length) bag = d3.shuffle(Object.keys(DATA));
+  if (!bag.length) bag = d3.shuffle([...chosen]);
   continent = bag.pop();
   used = new Set();
   list.forEach(c => paint(c, null));
   players.forEach(p => p.alive = true);
   turn = starter;
   starter = (starter + 1) % 3;
-  playing = true;
-  $("start").disabled = true;
-  $("guess").disabled = false;
-  startTurn("Round: " + continent + ".");
+  passTo("New round: " + continent + ".");
+}
+
+function passTo(news) {
+  handover(news, "Pass the phone to " + players[turn].name, "Tap to start turn", () => {
+    show("play");
+    playing = true;
+    startTurn(news);
+  });
 }
 
 function startTurn(note) {
@@ -133,6 +171,7 @@ function startTurn(note) {
   };
   drawPlayers();
   $("guess").value = "";
+  $("guess").disabled = false;
   $("guess").focus();
   tick();
   if (playing) clock = setInterval(tick, 250);
@@ -140,7 +179,7 @@ function startTurn(note) {
 
 function next(note) {
   do turn = (turn + 1) % 3; while (!players[turn].alive);
-  startTurn(note);
+  passTo(note);
 }
 
 function knockOut(why) {
@@ -154,16 +193,14 @@ function knockOut(why) {
 }
 
 function endRound(note) {
-  clearInterval(clock);
-  playing = false;
-  $("guess").disabled = true;
   const top = Math.max(...players.map(p => p.score));
   const leaders = players.filter(p => p.score === top);
   over = top >= TARGET && leaders.length === 1;
-  say(over ? `${note} ${leaders[0].name} wins the game!` : note);
-  $("start").textContent = over ? "New game" : "Next round";
-  $("start").disabled = false;
-  drawPlayers();
+  const scores = players.map(p => p.name + " " + p.score).join(", ");
+  handover(`${note} Scores: ${scores}.`,
+    over ? leaders[0].name + " wins the game!" : "Round over",
+    over ? "New game" : "Next round",
+    over ? () => show("setup") : startRound);
 }
 
 $("form").onsubmit = e => {
@@ -183,7 +220,15 @@ $("form").onsubmit = e => {
   }
   next(c.name + " ✓");
 };
-$("start").onclick = startRound;
+$("ready").onclick = () => pending();
+$("begin").onclick = () => {
+  players.forEach(p => { p.score = 0; p.passed = false; });
+  ever.clear();
+  bag = [];
+  starter = 0;
+  drawContinents();
+  startRound();
+};
 $("pass").onclick = () => {
   players[turn].passed = true;
   next(players[turn].name + " passed.");

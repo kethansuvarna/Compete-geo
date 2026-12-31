@@ -9,8 +9,21 @@
 <body>
 <header>
   <h1>Last One Standing</h1>
-  <div id="players"></div>
 </header>
+<section id="setup">
+  <h2>Players</h2>
+  <div id="names"></div>
+  <h2>Continents</h2>
+  <div id="picks"></div>
+  <button id="begin" type="button" disabled>Start game</button>
+</section>
+<section id="handover" hidden>
+  <p id="news"></p>
+  <h2 id="who"></h2>
+  <button id="ready" type="button"></button>
+</section>
+<main id="play" hidden>
+<div id="players"></div>
 <p id="status" aria-live="polite">Loading map…</p>
 <svg id="map" viewBox="0 0 960 500" aria-label="World map"></svg>
 <form id="form" autocomplete="off">
@@ -18,10 +31,10 @@
   <button id="go">Guess</button>
 </form>
 <div class="row">
-  <button id="start" type="button" disabled>Start round</button>
   <button id="pass" type="button" disabled>Pass</button>
 </div>
 <div id="continents"></div>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="countries.js"></script>
