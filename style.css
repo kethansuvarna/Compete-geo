@@ -19,3 +19,24 @@ button:disabled{opacity:.4}
 .row button{flex:1}
 details{background:var(--land);padding:10px;margin-top:6px}
 summary{display:flex;justify-content:space-between;cursor:pointer}
+
+/* Navy and gold theme */
+:root{--navy:#0f1f3d;--panel:#1b2f57;--gold:#e8b931;--cream:#fdf6e3}
+body{background:var(--navy);color:var(--cream);min-height:100vh}
+h1,h2{color:var(--gold);text-align:center}
+h2{font-size:1.1rem}
+[hidden]{display:none!important}
+.player,details{background:var(--panel);color:var(--cream);border-radius:10px}
+.player.turn{background:var(--c)}
+#map{background:var(--panel);border:2px solid var(--gold);border-radius:12px}
+#map path,#map circle{fill:var(--cream);stroke:var(--navy)}
+input,button{border-radius:10px;border:2px solid var(--gold)}
+button{background:var(--gold);color:var(--navy);font-weight:700}
+#names{display:grid;gap:8px}
+#names input{background:var(--panel);color:var(--cream)}
+#picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#picks button{background:var(--panel);color:var(--cream)}
+#picks button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+#begin,#ready{width:100%;margin-top:16px;padding:16px}
+#handover{text-align:center;padding-top:18vh}
+#who{font-size:2rem}
