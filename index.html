@@ -7,34 +7,39 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Last One Standing</h1>
-</header>
+<h1>Last One Standing</h1>
 <section id="setup">
-  <h2>Players</h2>
-  <div id="names"></div>
-  <h2>Continents</h2>
-  <div id="picks"></div>
-  <button id="begin" type="button" disabled>Start game</button>
+  <h2>Continent</h2><div id="continent" class="dial two"></div>
+  <h2>Players</h2><div id="count" class="dial"></div>
+  <h2>Time per go</h2><div id="seconds" class="dial"></div>
+  <button id="begin" class="big" type="button" disabled>Loading map…</button>
 </section>
-<section id="handover" hidden>
+<section id="handover" class="centre" hidden>
   <p id="news"></p>
   <h2 id="who"></h2>
-  <button id="ready" type="button"></button>
+  <p id="limit"></p>
+  <button id="ready" class="big" type="button">Continue</button>
 </section>
-<main id="play" hidden>
-<div id="players"></div>
-<p id="status" aria-live="polite">Loading map…</p>
-<svg id="map" viewBox="0 0 960 500" aria-label="World map"></svg>
-<form id="form" autocomplete="off">
-  <input id="guess" placeholder="Name a country" autocapitalize="words" disabled>
-  <button id="go">Guess</button>
-</form>
-<div class="row">
-  <button id="pass" type="button" disabled>Pass</button>
-</div>
-<div id="continents"></div>
-</main>
+<section id="entry" class="centre" hidden>
+  <div id="timer" role="timer"></div>
+  <p id="turn"></p>
+  <form id="form" autocomplete="off">
+    <input id="guess" aria-label="Country name" placeholder="Country name" autocorrect="off">
+    <p id="warn" aria-live="polite"></p>
+    <button class="big">Continue</button>
+  </form>
+  <button id="pass" type="button"></button>
+</section>
+<section id="reveal" class="centre" hidden>
+  <h2 id="named"></h2>
+  <svg id="map" viewBox="0 0 400 400" aria-label="Map of named countries"></svg>
+  <p id="tally"></p>
+</section>
+<section id="end" class="centre" hidden>
+  <h2 id="winner"></h2>
+  <p id="summary"></p>
+  <button id="again" class="big" type="button">New game</button>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="countries.js"></script>

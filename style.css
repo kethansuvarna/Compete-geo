@@ -1,42 +1,23 @@
-:root{--sea:#d6e8ee;--land:#fbfaf4;--ink:#15323d;--line:#7d9aa5}
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:900px;padding:12px;font-family:system-ui,sans-serif;background:var(--sea);color:var(--ink)}
-h1{font-size:1.3rem;margin:0 0 8px}
-#players{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.player{border-bottom:6px solid var(--c);padding:6px;background:var(--land)}
-.player input{width:100%;border:0;background:none;font:inherit;font-weight:700;color:inherit}
-.player.turn{background:var(--c);color:#fff}
-.player.out{opacity:.4}
-#status{font-weight:700;min-height:2.6em}
-#map{width:100%;height:50vh;background:#bcd9e3;touch-action:none}
-#map path{fill:var(--land);stroke:var(--line);stroke-width:.5;vector-effect:non-scaling-stroke}
-#map circle{fill:var(--land);stroke:var(--line);vector-effect:non-scaling-stroke}
-form,.row{display:flex;gap:6px;margin-top:8px}
-input,button{font:inherit;font-size:16px;padding:10px}
-#guess{flex:1;min-width:0}
-button{background:var(--ink);color:#fff;border:0}
-button:disabled{opacity:.4}
-.row button{flex:1}
-details{background:var(--land);padding:10px;margin-top:6px}
-summary{display:flex;justify-content:space-between;cursor:pointer}
-
-/* Navy and gold theme */
 :root{--navy:#0f1f3d;--panel:#1b2f57;--gold:#e8b931;--cream:#fdf6e3}
-body{background:var(--navy);color:var(--cream);min-height:100vh}
-h1,h2{color:var(--gold);text-align:center}
-h2{font-size:1.1rem}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:480px;min-height:100vh;padding:16px;font-family:system-ui,sans-serif;background:var(--navy);color:var(--cream);text-align:center}
 [hidden]{display:none!important}
-.player,details{background:var(--panel);color:var(--cream);border-radius:10px}
-.player.turn{background:var(--c)}
-#map{background:var(--panel);border:2px solid var(--gold);border-radius:12px}
-#map path,#map circle{fill:var(--cream);stroke:var(--navy)}
-input,button{border-radius:10px;border:2px solid var(--gold)}
+h1,h2{color:var(--gold);margin:12px 0 8px}
+h1{font-size:1.5rem}
+h2{font-size:1.15rem}
+.dial{display:flex;gap:6px}
+.dial button{flex:1;background:var(--panel);color:var(--cream)}
+.dial button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr}
+button,input{font:inherit;font-size:17px;padding:12px 4px;border:2px solid var(--gold);border-radius:12px}
 button{background:var(--gold);color:var(--navy);font-weight:700}
-#names{display:grid;gap:8px}
-#names input{background:var(--panel);color:var(--cream)}
-#picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#picks button{background:var(--panel);color:var(--cream)}
-#picks button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
-#begin,#ready{width:100%;margin-top:16px;padding:16px}
-#handover{text-align:center;padding-top:18vh}
-#who{font-size:2rem}
+button:disabled{opacity:.4}
+.big{width:100%;margin-top:18px;padding:16px}
+.centre{padding-top:4vh}
+#who{font-size:2.2rem;margin-top:12vh}
+#timer{font-size:4rem;font-weight:800;color:var(--gold)}
+#guess{width:100%;text-align:center;background:var(--cream);color:var(--navy)}
+#pass{width:100%;margin-top:12px;background:none;color:var(--gold)}
+#map{width:100%;background:var(--panel);border:2px solid var(--gold);border-radius:12px}
+#map path,#map circle{stroke:var(--navy);stroke-width:.7}
+#map .ring{fill:none;stroke:#ffd84d;stroke-width:3}
