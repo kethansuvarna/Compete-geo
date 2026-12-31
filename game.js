@@ -138,6 +138,7 @@ function handover(news) {
 
 function startTurn() {
   show("entry");
+  $("confirm").hidden = true;
   $("turn").textContent = players[turn].name + ", name a country in";
   $("where").textContent = continent;
   $("warn").textContent = "";
@@ -203,11 +204,14 @@ $("form").onsubmit = e => {
   setTimeout(() => {
     if (used.size < total()) return next("");
     finish("Survivors win!", "Every country was named.");
-  }, 3000);
+  }, 1500);
 };
 $("pass").onclick = () => {
   clearInterval(clock);
   players[turn].passed = true;
   next(players[turn].name + " passed.");
 };
+$("giveup").onclick = () => $("confirm").hidden = false;
+$("no").onclick = () => { $("confirm").hidden = true; $("guess").focus(); };
+$("yes").onclick = () => knockOut("gave up");
 $("again").onclick = () => show("setup");

@@ -23,6 +23,15 @@
   <button id="ready" class="big" type="button">Continue</button>
 </section>
 <section id="entry" class="centre" hidden>
+  <button id="giveup" type="button">Give up</button>
+  <div id="confirm" role="alertdialog" aria-labelledby="sure" hidden>
+    <div>
+      <h2 id="sure">Are you sure?</h2>
+      <p>You’ll be knocked out.</p>
+      <button id="yes" class="big" type="button">Yes, give up</button>
+      <button id="no" class="big" type="button">Keep playing</button>
+    </div>
+  </div>
   <div id="timer" role="timer"></div>
   <p id="turn"></p>
   <h2 id="where"></h2>

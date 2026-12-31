@@ -27,3 +27,7 @@ button:disabled{opacity:.4}
 #where{font-size:2.8rem;line-height:1.1;margin:0 0 16px;text-transform:uppercase}
 #turn{margin-bottom:4px}
 #who{margin-top:6vh;overflow-wrap:anywhere}
+#giveup{display:block;margin-left:auto;background:none;color:#ff8a80;border-color:#ff8a80;padding:8px 16px}
+#confirm{position:fixed;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,12,28,.9)}
+#confirm>div{width:100%;max-width:360px;padding:16px;background:var(--panel);border:2px solid var(--gold);border-radius:12px}
+#no{background:none;color:var(--gold)}
