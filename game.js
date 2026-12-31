@@ -40,7 +40,7 @@ function match(text) {
 const BOXES = {"Africa":[-26,-36,60,38], "Asia":[26,-11,150,56], "Europe":[-25,34,50,72], "North America":[-168,7,-52,74],
   "South America":[-83,-56,-34,13], "Oceania":[112,-47,210,20]};
 let continent = "Europe", count = 3, seconds = 20;
-let players, turn, used, clock, left, world, projection, path;
+let gap, players, turn, used, clock, left, world, projection, path;
 
 const show = id => ["setup", "handover", "entry", "reveal", "end"].forEach(x => $(x).hidden = x !== id);
 
@@ -58,7 +58,19 @@ function dial(id, options, value, label, set) {
   }
 }
 dial("continent", Object.keys(DATA), continent, o => o, v => continent = v);
-dial("count", [2, 3, 4, 5, 6, 7, 8], count, o => o, v => count = v);
+dial("count", [2, 3, 4, 5, 6, 7, 8], count, o => o, v => { count = v; showNames(); });
+
+for (let i = 1; i <= 8; i++) {
+  const input = document.createElement("input");
+  input.maxLength = 14;
+  input.placeholder = "Player " + i;
+  input.setAttribute("aria-label", "Player " + i + " name");
+  $("names").append(input);
+}
+function showNames() {
+  [...$("names").children].forEach((x, i) => x.hidden = i >= count);
+}
+showNames();
 dial("seconds", [10, 15, 20, 30, 45], seconds, o => o + "s", v => seconds = v);
 
 fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json")
@@ -108,14 +120,26 @@ const total = () => list.filter(c => c.continent === continent).length;
 function handover(news) {
   const p = players[turn];
   $("news").textContent = news;
-  $("who").textContent = "Pass to Player " + p.number;
-  $("limit").textContent = seconds + " seconds";
+  $("who").textContent = "Pass to " + p.name;
+  $("limit").textContent = "You’ll have " + seconds + " seconds";
   show("handover");
+  // 5 second gap: Continue unlocks when the countdown ends
+  const end = Date.now() + 5000;
+  const tick = () => {
+    const s = Math.max(Math.ceil((end - Date.now()) / 1000), 0);
+    $("countdown").textContent = s || "Go!";
+    $("ready").disabled = s > 0;
+    if (!s) clearInterval(gap);
+  };
+  clearInterval(gap);
+  gap = setInterval(tick, 200);
+  tick();
 }
 
 function startTurn() {
   show("entry");
-  $("turn").textContent = "Player " + players[turn].number + ", name a country in " + continent;
+  $("turn").textContent = players[turn].name + ", name a country in";
+  $("where").textContent = continent;
   $("warn").textContent = "";
   $("guess").value = "";
   $("pass").disabled = players[turn].passed;
@@ -148,13 +172,13 @@ function knockOut(why) {
   clearInterval(clock);
   const p = players[turn];
   p.alive = false;
-  const news = "Player " + p.number + " " + why + " and is out.";
-  if (alive().length === 1) return finish("Player " + alive()[0].number + " wins!", news);
+  const news = p.name + " " + why + " and is out.";
+  if (alive().length === 1) return finish(alive()[0].name + " wins!", news);
   next(news);
 }
 
 $("begin").onclick = () => {
-  players = Array.from({length: count}, (_, i) => ({number: i + 1, alive: true, passed: false}));
+  players = Array.from({length: count}, (_, i) => ({name: $("names").children[i].value.trim() || "Player " + (i + 1), alive: true, passed: false}));
   turn = 0;
   used = new Set();
   setProjection();
@@ -184,6 +208,6 @@ $("form").onsubmit = e => {
 $("pass").onclick = () => {
   clearInterval(clock);
   players[turn].passed = true;
-  next("Player " + players[turn].number + " passed.");
+  next(players[turn].name + " passed.");
 };
 $("again").onclick = () => show("setup");

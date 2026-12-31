@@ -11,18 +11,21 @@
 <section id="setup">
   <h2>Continent</h2><div id="continent" class="dial two"></div>
   <h2>Players</h2><div id="count" class="dial"></div>
+  <h2>Names (optional)</h2><div id="names"></div>
   <h2>Time per go</h2><div id="seconds" class="dial"></div>
   <button id="begin" class="big" type="button" disabled>Loading map…</button>
 </section>
 <section id="handover" class="centre" hidden>
   <p id="news"></p>
   <h2 id="who"></h2>
+  <div id="countdown" role="timer"></div>
   <p id="limit"></p>
   <button id="ready" class="big" type="button">Continue</button>
 </section>
 <section id="entry" class="centre" hidden>
   <div id="timer" role="timer"></div>
   <p id="turn"></p>
+  <h2 id="where"></h2>
   <form id="form" autocomplete="off">
     <input id="guess" aria-label="Country name" placeholder="Country name" autocorrect="off">
     <p id="warn" aria-live="polite"></p>

@@ -21,3 +21,9 @@ button:disabled{opacity:.4}
 #map{width:100%;background:var(--panel);border:2px solid var(--gold);border-radius:12px}
 #map path,#map circle{stroke:var(--navy);stroke-width:.7}
 #map .ring{fill:none;stroke:#ffd84d;stroke-width:3}
+#names{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#names input{width:100%;min-width:0;background:var(--panel);color:var(--cream)}
+#countdown{font-size:4rem;font-weight:800;color:var(--gold)}
+#where{font-size:2.8rem;line-height:1.1;margin:0 0 16px;text-transform:uppercase}
+#turn{margin-bottom:4px}
+#who{margin-top:6vh;overflow-wrap:anywhere}
